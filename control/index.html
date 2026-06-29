@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ALARM REPORT FOR ABS SYSTEMS REPORT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- WinCC -->
+  <script src="./js/webcc.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./Report.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ==========================
+     🔥 MAIN CARD
+========================== -->
+<div class="main-card">
+
+  <!-- ==========================
+       🔥 HEADER
+  ========================== -->
+  <h3>ALARM REPORT FOR ABS SYSTEMS REPORT</h3>
+
+  <!-- ==========================
+       🔥 FILTER BAR
+  ========================== -->
+  <div class="form-group inline">
+
+    <div>
+      <label>FROM DATE</label>
+      <div class="input-box">
+        <input type="datetime-local" id="fromDate">
+      </div>
+    </div>
+
+    <div>
+      <label>TO DATE</label>
+      <div class="input-box">
+        <input type="datetime-local" id="toDate">
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:end;">
+      <button class="start-btn" onclick="loadReport()">
+        🔍 Search
+      </button>
+    </div>
+
+    <div style="display:flex; align-items:end;">
+      <button class="preview-btn" onclick="previewReport()">
+        📄 Preview
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ==========================
+       🔥 STATUS BAR
+  ========================== -->
+  <div class="status" id="reportStatus">
+    ● Status: Ready
+  </div>
+
+  <!-- ==========================
+       🔥 TABLE VIEW
+  ========================== -->
+  <div id="tableContainer" style="overflow:auto; margin-top:10px;">
+
+    <table id="reportTable">
+      <thead>
+<tr>
+  <th>IN TIME</th>
+  <th>CLEAR TIME</th>
+  <th>ACKNOWLEDGEMENT TIME</th>
+  <th>ALARM TEXT</th>
+  <th>STATUS</th>
+   <th>ACTION</th>
+</tr>
+</thead>
+
+      <tbody>
+        <tr>
+          <td colspan="2">No Data</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+<!-- ==========================
+     📄 MODERN PDF VIEWER
+========================== -->
+<div id="pdfOverlay" class="pdf-overlay" style="display:none;">
+  <div class="pdf-modal">
+    <div class="pdf-header">
+      <div>
+        <h4>Report Preview</h4>
+        <span id="pdfTitle">Card Master Report</span>
+      </div>
+
+      <button class="close-btn" onclick="closeReport()">✖ Close</button>
+    </div>
+
+    <div class="pdf-toolbar">
+      <button onclick="zoomOut()">−</button>
+      <span id="zoomLabel">100%</span>
+      <button onclick="zoomIn()">+</button>
+      <button onclick="refreshPdf()">↻ Refresh</button>
+      <a id="openNewTab" href="#" target="_blank">Open in New Tab</a>
+    </div>
+
+    <div class="pdf-body">
+      <iframe id="pdfFrame"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================
+     🔥 SCRIPT
+========================== -->
+<script src="./control.js"></script>
+
+</body>
+</html>

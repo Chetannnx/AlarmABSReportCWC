@@ -1,0 +1,96 @@
+{
+  "$schema": "./CWC_manifest_Schema.json",
+  "mver": "1.2.0",
+
+  "control": {
+    "identity": {
+      "name": "AlarmABSReportCWC",
+      "version": "1.0.0",
+      "displayname": "Alarm ABS Report",
+      "icon": "./icon/report1.ico",
+      "type": "guid://EC5107BE9-21AD-4A12-97FA-180E7E81E68E",
+      "start": "./control/index.html"
+    },
+
+    "contracts": {
+      "api": {
+
+        "methods": {
+          "refreshReport": {
+            "description": "Reload card report data"
+          },
+          "previewReport": {
+            "description": "Open Jasper PDF report"
+          }
+        },
+
+        "events": {
+          "onDataLoaded": {
+            "arguments": {
+              "count": { "type": "number" }
+            },
+            "description": "Triggered when report data is loaded"
+          }
+        },
+
+        "properties": {
+
+          "ApiUrl": {
+            "type": "string",
+            "default": "http://192.168.1.24:3000/api/alarm-report"
+          },
+
+          "PdfUrl": {
+            "type": "string",
+            "default": "http://192.168.1.24:3000/api/alarm-report-pdf"
+          },
+
+          "AutoRefresh": {
+            "type": "boolean",
+            "default": false
+          },
+
+          "RefreshInterval": {
+            "type": "number",
+            "default": 30
+          },
+
+          "Status": {
+            "type": "string",
+            "default": "Idle"
+          }
+
+        }
+      }
+    },
+
+    "types": {},
+
+    "environment": {
+      "prerequisites": {
+        "renderingspace": {
+          "minwidth": 400,
+          "maxwidth": 1920,
+          "defaultwidth": 900,
+          "minheight": 300,
+          "maxheight": 1080,
+          "defaultheight": 600,
+          "units": "px"
+        }
+      }
+    },
+
+    "metadata": {
+      "author": "Chetan",
+      "description": "Card Master Report viewer with Jasper PDF integration for WinCC Unified",
+      "keywords": [
+        "card report",
+        "jasper report",
+        "wincc unified",
+        "cwc",
+        "dashboard",
+        "automation"
+      ]
+    }
+  }
+}

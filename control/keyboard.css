@@ -1,0 +1,369 @@
+/* =========================
+   🔥 THEME VARIABLES
+========================= */
+:root {
+  /* DARK (DEFAULT) */
+  --bg-main: #1f2a3a;
+  --bg-gradient: linear-gradient(145deg, #1f2a3a, #0f1724);
+  --box-bg: #2b3a4f;
+
+  --text-main: #ffffff;
+  --text-secondary: #dbeafe;
+
+  --key-bg: #2b3a4f;
+  --key-hover: #334155;
+
+  --enter-bg: rgb(125, 204, 246);
+  --enter-text: #000;
+
+  --clear-bg: rgb(26, 20, 31);
+  --clear-border: rgba(255, 92, 92, 0.2);
+
+  --key-active-bg: #ffffff;
+  --key-active-text: #000000;
+
+  --glow: rgba(59, 130, 246, 0.4);
+}
+
+/* LIGHT THEME */
+.light-theme {
+  --bg-main: #f3f6fb;
+  --bg-gradient: linear-gradient(145deg, #ffffff, #e6ecf5);
+  --box-bg: #ffffff;
+
+  --text-main: #1f2937;
+  --text-secondary: #334155;
+
+  --key-bg: #c3c8cf;
+  --key-hover: #cbd5e1;
+
+  --enter-bg: #3b82f6;
+  --enter-text: #ffffff;
+
+  --clear-bg: #ffecec;
+  --clear-border: rgba(255, 92, 92, 0.3);
+
+  --key-active-bg: #1f2937;
+  --key-active-text: #ffffff;
+
+  --glow: rgba(59, 130, 246, 0.2);
+}
+
+/* =========================
+   🔥 RESET + FONT
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+/* =========================
+   🔥 BODY
+========================= */
+body {
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* =========================
+   🔥 KEYBOARD ROOT
+========================= */
+#keyboard {
+  width: 368px;
+  padding: 5px 20px 20px;
+
+  background: var(--bg-gradient);
+  color: var(--text-main);
+
+  /* display: flex; */
+  flex-direction: column;
+
+  transition: all 0.3s ease;
+}
+
+/* =========================
+   🔥 THEME BUTTON
+========================= */
+.theme-btn {
+  text-align: right;
+  cursor: pointer;
+  font-size: 18px;
+  margin-bottom: 6px;
+  color: var(--text-main);
+  transition: transform 0.2s ease;
+}
+
+.theme-btn:hover {
+  transform: scale(1.2);
+}
+
+/* =========================
+   🔥 FIELD TITLE
+========================= */
+.field-box {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-main);
+  padding-bottom: 5px;
+}
+
+/* =========================
+   🔥 DISPLAY BOX
+========================= */
+.display {
+  width: 100%;
+  height: 90px;
+
+  background: var(--box-bg);
+  color: var(--text-main);
+
+  border-radius: 16px;
+  padding: 10px;
+
+  font-size: 38px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 30px;
+
+  box-shadow:
+    0 0 6px var(--glow),
+    0 0 12px var(--glow),
+    0 0 20px var(--glow);
+
+  transition: all 0.3s ease;
+}
+
+/* UNIT SMALL */
+.display .unit {
+  font-size: 20px;
+  opacity: 0.8;
+  margin-left: 6px;
+  margin-top: 10px;
+}
+
+/* =========================
+   🔥 INFO ROW
+========================= */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.old-value,
+.range-bar {
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+/* =========================
+   🔥 KEYS GRID
+========================= */
+.keys-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* =========================
+   🔥 KEYS
+========================= */
+.key {
+  width: 75px;
+  height: 70px;
+
+  border-radius: 18px;
+  background: var(--key-bg);
+  color: var(--text-secondary);
+
+  font-size: 16px;
+  font-weight: 500;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: all 0.15s ease;
+}
+
+.key:hover {
+  background: var(--key-hover);
+}
+
+.key:active {
+  transform: scale(0.95);
+  background: var(--key-active-bg);
+  color: var(--key-active-text);
+}
+
+/* =========================
+   🔥 ENTER KEY
+========================= */
+.key.enter {
+  background: var(--enter-bg);
+  color: var(--enter-text);
+  font-weight: 600;
+
+  grid-row: span 2;
+  height: 100%;
+}
+
+/* =========================
+   🔥 BACKSPACE
+========================= */
+.key.backspace {
+  color: red;
+  font-weight: 600;
+}
+
+/* =========================
+   🔥 CLEAR
+========================= */
+.key.clear {
+  color: red;
+  font-weight: 600;
+  background: var(--clear-bg);
+  border: 2px solid var(--clear-border);
+}
+
+.theme-btn {
+  transition: transform 0.3s ease;
+}
+
+.theme-btn:active {
+  transform: rotate(180deg);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.field-box {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-main);
+
+  text-align: left;
+  flex: 1;                 /* 🔥 takes full left space */
+}
+
+.theme-btn {
+  font-size: 18px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;             /* 🔥 fixed width */
+}
+
+/* 🔴 Error Style */
+.display.error {
+  border: 2px solid #ff3b3b;
+  box-shadow: 0 0 10px #ff3b3b;
+}
+
+/* 📳 Shake */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+.display.shake {
+  animation: shake 0.3s;
+}
+
+/* ⛔ Disabled ENTER */
+.enter.disabled {
+  background: #888;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================
+   🔥 SMOOTH DRAG OPTIMIZATION
+========================= */
+.keyboard-popup {
+  position: fixed;
+
+  top: 100px;
+  left: 100px;
+
+  width: 368px;
+  z-index: 9999;
+
+  background: #1e2a3a;
+  border-radius: 12px;
+  padding: 10px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+  cursor: grab;
+
+  /* 🔥 SMOOTHNESS BOOST */
+  will-change: transform, left, top;
+  transition: none;                 /* ❌ disable lag */
+  user-select: none;               /* no text selection */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+
+  backface-visibility: hidden;     /* GPU rendering */
+  transform: translateZ(0);        /* hardware accel */
+}
+
+/* RIGHT SIDE (theme + close) */
+.right-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ❌ CLOSE BUTTON */
+.close-btn {
+  font-size: 16px;
+  cursor: pointer;
+  color: #ff4d4d;
+
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+/* .close-btn:hover {
+  background: rgba(255, 77, 77, 0.15);
+  transform: scale(1.2);
+}
+
+.close-btn:active {
+  transform: scale(0.9);
+} */
